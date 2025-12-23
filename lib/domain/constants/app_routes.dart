@@ -1,9 +1,10 @@
 import 'package:expance_app/ui/add_expence/add_expance_page.dart';
-import 'package:expance_app/ui/dashboard/dashboard_page.dart';
-import 'package:expance_app/ui/sign_up/sign_up_page.dart';
+import 'package:expance_app/ui/dashboard/screen/dashboard_page.dart';
 import 'package:expance_app/ui/login/login_page.dart';
+import 'package:expance_app/ui/sign_up/sign_up_page.dart';
 import 'package:expance_app/ui/splash/splash_page.dart';
 import 'package:flutter/material.dart';
+
 
 class AppRoutes{
 

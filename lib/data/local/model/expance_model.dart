@@ -1,4 +1,5 @@
 import 'package:expance_app/data/local/helper/db_helper.dart';
+
 class ExpenseModel {
   int? eid;
   int? uid;

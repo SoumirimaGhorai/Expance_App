@@ -7,8 +7,7 @@ class AddExpenseEvent extends ExpenseEvent{
   AddExpenseEvent({required this.newExpense});
 }
 
-class FetchExpenseEvent extends ExpenseEvent{}
-class DeleteExpenseEvent extends ExpenseEvent {
-  final int id;
-  DeleteExpenseEvent({required this.id});
+class FetchExpenseEvent extends ExpenseEvent{
+  int filter;
+  FetchExpenseEvent({this.filter = 0});
 }

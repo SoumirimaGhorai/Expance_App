@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -85,10 +87,10 @@ class _LoginPageState extends State<LoginPage> {
               SizedBox(
                 width: double.infinity,
                 child: BlocConsumer<UserBloc, UserState>(
-                  listenWhen: (ps, cs) {
+                  listenWhen: (ps, cs){
                     return isLogin;
                   },
-                  buildWhen: (ps, cs) {
+                  buildWhen: (ps, cs){
                     return isLogin;
                   },
                   listener: (_, state) {
@@ -108,12 +110,9 @@ class _LoginPageState extends State<LoginPage> {
 
                     if (state is UserSuccessState) {
                       isAuthenticating = false;
-                      Navigator.pushReplacementNamed(
-                          context, AppRoutes.dashBoardPage);
+                      Navigator.pushReplacementNamed(context, AppRoutes.dashBoardPage);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text("Logged-in successfully!!"),
-                          backgroundColor: Colors.green,),
+                        SnackBar(content: Text("Logged-in successfully!!"), backgroundColor: Colors.green,),
                       );
                     }
                   },
@@ -184,4 +183,20 @@ class _LoginPageState extends State<LoginPage> {
       ),
     );
   }
+
+  InputDecoration mDecoration({required String label,required String hint, IconData ? mIcon}){
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      prefixIcon: mIcon !=null ? Icon(mIcon):null,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(21),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(21),),
+      focusedBorder:  OutlineInputBorder(
+        borderRadius: BorderRadius.circular(21),),
+    );
+}
+
 }

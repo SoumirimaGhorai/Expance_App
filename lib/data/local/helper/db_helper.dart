@@ -157,14 +157,4 @@ class DbHelper {
 
     return mExpenses;
   }
-
-  Future<bool> deleteExpense(int id) async {
-      var db = await Database;
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      await db.delete('expense', where: 'id = ?', whereArgs: [id]);
-      return true;
-    }
-
-    }
-  }
 }
